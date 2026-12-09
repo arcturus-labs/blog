@@ -6,6 +6,9 @@ import { useWebMCP } from 'use-webmcp-tool'
 import { searchProperties, SearchParams, SearchResponse } from '@/lib/api'
 import { toTitleCase } from '@/lib/searchUtils'
 
+// llms.txt is served under the app's base path (see next.config.js).
+const INSTRUCTIONS_URL = '/webmcp-home-search/llms.txt'
+
 const schema = {
   type: 'object' as const,
   properties: {
@@ -79,6 +82,17 @@ export default function SearchTools({ query, setQuery, results, loadedUrl, loadi
         }
       }
       return { ...response, visible_count: Math.min(10, response.results.length), applied_search: params, page_updated: update_page }
+    },
+  })
+  useWebMCP({
+    name: 'get_instructions',
+    description: 'REQUIRED FIRST STEP: call this before any other tool, at the start of every session. Returns the site\'s agent guide (llms.txt), which explains how this website works and the behaviors you must follow, including when and how to use search_properties and is_dirty, and where to open this page. Do not use the other tools or reply about this site until you have read it.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    async execute() {
+      const response = await fetch(INSTRUCTIONS_URL)
+      if (!response.ok) throw new Error(`Could not load instructions (HTTP ${response.status}).`)
+      return { instructions: await response.text() }
     },
   })
   useWebMCP({

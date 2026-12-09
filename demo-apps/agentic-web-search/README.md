@@ -2,7 +2,7 @@
 
 A fake real-estate search app used as the live demo for the "agentic web" blog post. It is a plain keyword + faceted search over **mock listings**: no AI model, no API keys, no environment variables, no database.
 
-What makes it a demo: when the browser exposes `document.modelContext` (WebMCP), the page registers two tools, `search_properties` and `is_dirty`, so an agent can drive the same search the human sees. See [WEBMCP.md](WEBMCP.md) and [`public/llms.txt`](public/llms.txt).
+What makes it a demo: when the browser exposes `document.modelContext` (WebMCP), the page registers three tools, `get_instructions`, `search_properties` and `is_dirty`, so an agent can drive the same search the human sees. See [WEBMCP.md](WEBMCP.md) and [`public/llms.txt`](public/llms.txt).
 
 It is a single Next.js app (App Router) deployed to Cloudflare Workers with the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare):
 
