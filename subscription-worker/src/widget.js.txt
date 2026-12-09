@@ -1,0 +1,103 @@
+/* Arcturus Labs subscribe prompt. Add to any page:
+   <script src="https://kit.arcturus-labs.com/widget.js" defer></script>
+   Optional attributes: data-delay (seconds, default 45), data-worker-url (override service origin). */
+(function () {
+  'use strict';
+  if (window.__arcturusSubscribeWidget) return;
+  window.__arcturusSubscribeWidget = true;
+
+  var script = document.currentScript;
+  var delay = Number(script && script.getAttribute('data-delay'));
+  if (!(delay >= 0) || !script || !script.hasAttribute('data-delay')) delay = 45;
+  var base = (script && script.getAttribute('data-worker-url')) ||
+    (script && script.src ? new URL(script.src).origin : 'https://kit.arcturus-labs.com');
+  var AUTH = 'subscription_authorized', EMAIL = 'subscription_email';
+
+  function getCookie(name) {
+    var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+    return m ? decodeURIComponent(m.pop()) : '';
+  }
+  function setCookie(name, value) {
+    var d = new Date(); d.setFullYear(d.getFullYear() + 1);
+    var domain = /(^|\.)arcturus-labs\.com$/.test(location.hostname) ? ';domain=.arcturus-labs.com' : '';
+    document.cookie = name + '=' + encodeURIComponent(value) + ';expires=' + d.toUTCString() +
+      ';path=/;SameSite=Lax' + domain + (location.protocol === 'https:' ? ';Secure' : '');
+  }
+  function post(path, email) {
+    return fetch(base + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email }), credentials: 'omit', referrerPolicy: 'no-referrer'
+    }).then(function (r) { return r.json(); });
+  }
+
+  if (/bypass-subscription/.test(location.href) || getCookie(AUTH) === 'true') return;
+
+  var cancelled = false, timer = null;
+  var saved = getCookie(EMAIL);
+  if (saved) {
+    // Read-only check: never triggers a signup.
+    post('/check_subscription', saved).then(function (d) {
+      if (d && d.subscribed === true) {
+        setCookie(AUTH, 'true'); cancelled = true; clearTimeout(timer);
+      }
+    }).catch(function () {});
+  }
+
+  var CSS =
+    ':host{all:initial}' +
+    '.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:2147483647;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+    '.modal{background:#fff;color:#212529;padding:28px;border-radius:10px;max-width:460px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.3);line-height:1.5}' +
+    'h2{margin:0 0 10px;font-size:22px}p{margin:0 0 12px;font-size:16px}' +
+    'form{display:flex;flex-direction:column;gap:10px;margin-top:14px}' +
+    'input{padding:10px 12px;border:1px solid #bbb;border-radius:5px;font-size:16px}' +
+    '.row{display:flex;gap:10px;justify-content:flex-end}' +
+    'button{padding:10px 18px;border-radius:5px;font-size:16px;cursor:pointer;border:1px solid transparent}' +
+    '.ok{background:#123043;color:#fff;font-weight:600}.no{background:transparent;color:#555;border-color:#ccc}' +
+    'button:disabled{opacity:.6;cursor:not-allowed}.msg{min-height:1em;font-size:14px;margin:0;color:#555}';
+
+  function show() {
+    if (cancelled || getCookie(AUTH) === 'true') return;
+    var host = document.createElement('div');
+    var root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>' + CSS + '</style>' +
+      '<div class="overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="t">' +
+      '<h2 id="t">Enjoying the demo?</h2>' +
+      '<p>Please consider subscribing to the Arcturus Labs newsletter. I write practical, hands-on posts about building with AI.</p>' +
+      '<form><input type="email" required autocomplete="email" placeholder="your@email.com" aria-label="Email address">' +
+      '<p class="msg" role="status"></p>' +
+      '<div class="row"><button type="button" class="no">No thanks</button><button type="submit" class="ok">OK</button></div></form>' +
+      '</div></div>';
+    document.body.appendChild(host);
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    // Make the rest of the page inert (not clickable or focusable) while the prompt is open.
+    var inerted = [];
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== host && !el.inert) { el.inert = true; inerted.push(el); }
+    });
+    function close() {
+      inerted.forEach(function (el) { el.inert = false; });
+      document.body.style.overflow = prevOverflow;
+      host.remove();
+    }
+    var form = root.querySelector('form'), input = root.querySelector('input'),
+        ok = root.querySelector('.ok'), msg = root.querySelector('.msg');
+    input.value = saved; input.focus();
+    root.querySelector('.no').addEventListener('click', close);
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!email) return;
+      setCookie(EMAIL, email);
+      ok.disabled = true;
+      // Fire and forget: access is restored immediately, no confirmation required.
+      post('/verify_subscription', email).catch(function () {});
+      msg.textContent = 'Thanks! Check your inbox to confirm.';
+      setTimeout(close, 1200);
+    });
+  }
+
+  function start() { timer = setTimeout(show, delay * 1000); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();

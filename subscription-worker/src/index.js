@@ -1,15 +1,45 @@
+import widgetSource from "./widget.js.txt";
 const CONVERTKIT_API = "https://api.convertkit.com/v3";
 const FORM_ID = "7337584";
 
+function isAllowedOrigin(origin, env) {
+  if (!origin) return false;
+  if (origin === (env.ALLOWED_ORIGIN || "https://arcturus-labs.com")) return true;
+  if (origin === "https://demos.arcturus-labs.com") return true;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
 function corsHeaders(origin, env) {
-  const allowed = env.ALLOWED_ORIGIN || "https://arcturus-labs.com";
-  const allowedOrigins = [allowed, "http://localhost:8000", "http://127.0.0.1:8000"];
-  const useOrigin = allowedOrigins.includes(origin) ? origin : allowed;
-  return {
-    "Access-Control-Allow-Origin": useOrigin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+  const headers = {
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
   };
+  if (isAllowedOrigin(origin, env)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Read-only status check: never subscribes anyone.
+async function handleCheck(request, env) {
+  const { email } = await request.json().catch(() => ({}));
+  const trimmed = typeof email === "string" ? email.trim() : "";
+  if (!EMAIL_RE.test(trimmed) || trimmed.length > 254) {
+    return Response.json({ subscribed: false, error: "Valid email is required." }, { status: 400 });
+  }
+  try {
+    const url = new URL(`${CONVERTKIT_API}/subscribers`);
+    url.searchParams.set("api_secret", env.CONVERTKIT_API_SECRET);
+    url.searchParams.set("email_address", trimmed);
+    const res = await fetch(url);
+    if (!res.ok) return Response.json({ subscribed: false, error: "Verification service unavailable." });
+    const data = await res.json();
+    return Response.json({ subscribed: (data.total_subscribers || 0) > 0, error: null });
+  } catch (err) {
+    console.error("check_subscription exception", err);
+    return Response.json({ subscribed: false, error: "Verification error." });
+  }
 }
 
 // Mirrors stateful-objects-of-discourse/backend/app/routes/subscription/routes.py
@@ -19,7 +49,10 @@ async function handleVerify(request, env) {
     return Response.json({ subscribed: false, error: "Email is required." }, { status: 400 });
   }
 
-  const trimmedEmail = email.trim();
+  const trimmedEmail = String(email).trim();
+  if (!EMAIL_RE.test(trimmedEmail) || trimmedEmail.length > 254) {
+    return Response.json({ subscribed: false, error: "Valid email is required." }, { status: 400 });
+  }
 
   try {
     const checkUrl = new URL(`${CONVERTKIT_API}/subscribers`);
@@ -81,6 +114,26 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    if (request.method === "GET" && url.pathname === "/widget.js") {
+      return new Response(widgetSource, {
+        headers: {
+          "Content-Type": "application/javascript; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+
+    if (request.method === "POST" && url.pathname === "/check_subscription") {
+      try {
+        const res = await handleCheck(request, env);
+        Object.entries(headers).forEach(([k, v]) => res.headers.set(k, v));
+        return res;
+      } catch (err) {
+        return Response.json({ subscribed: false, error: "Server error." }, { status: 500, headers });
+      }
+    }
 
     if (request.method === "POST" && url.pathname === "/verify_subscription") {
       try {

@@ -1,0 +1,27 @@
+# The blog repo's root .gitignore ignores every `lib/` directory (Python rule); this app's source lives in lib/.
+!/lib/
+
+# dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# OpenNext / Cloudflare Workers
+.open-next/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+cloudflare-env.d.ts
+
+# env files
+.env
+.env.*
+!.env.example
+
+# logs and OS files
+npm-debug.log*
+.DS_Store

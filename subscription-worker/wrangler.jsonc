@@ -3,6 +3,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-05-31",
   "workers_dev": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
   "routes": [
     { "pattern": "kit.arcturus-labs.com", "custom_domain": true }
   ],
