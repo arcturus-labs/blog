@@ -72,7 +72,7 @@ Let's make this concrete with an example real estate site, think Zillow. You typ
 
 ![A traditional property search page: search box, facets sidebar, and listing cards](./assets/bring-customers-back-to-your-website-with-their-agents/property_search_traditional.png)
 
-This default experience can be frustrating. Without hunting around and experimenting, it's not obvious what control you have or how it works. Does a filter for "3 bedrooms" mean three or more? Does the keyword search look at the description, or just the title? When the filter is labeled "Condo" is it the same definition as yours?
+This default experience can be frustrating. Without hunting around and experimenting, it's not obvious what control you have or how it works. Does a filter for "3 bedrooms" mean three or more? Does the keyword search look at the description, or just the title? When the filter is labeled "Condo," is it the same definition as yours?
 
 Now imagine telling an expert guide from the site what you want and allowing them to help you navigate the details. With a well-designed agent interface (WebMCP tools), the user's assistant becomes this expert guide. They will be able to ask clarifying questions as necessary and filter the listings down in seconds. That's the power of a _collaborative user experience_.
 
@@ -97,7 +97,7 @@ The assistant changes the sorting to "Newest First" and adds "downtown" in the s
 
 !!! note "Now You Try"
 
-    Give it a shot yourself! Open the ChatGPT desktop app, give it the URL of the demo site ([https://demos.arcturus-labs.com/webmcp-home-search](https://demos.arcturus-labs.com/webmcp-home-search){ data-copy-link }), and tell it "Help me find a house,".
+    Give it a shot yourself! Open the ChatGPT desktop app, give it the URL of the demo site ([https://demos.arcturus-labs.com/webmcp-home-search](https://demos.arcturus-labs.com/webmcp-home-search){ data-copy-link }), and tell it "Help me find a house."
 
     Be creative. Try something sassy: "Help me find a big ass house." See how the assistant turns _that_ into a set of filters!
     
@@ -106,9 +106,9 @@ The assistant changes the sorting to "Newest First" and adds "downtown" in the s
 
 ## How We Built This Demo
 
-The demo is a standard search application of the kind that powers most e-commerce sites: a search box, a facets sidebar, a sort dropdown, and a grid of listing cards. It's a Next.js frontend, a small FastAPI backend, and fake data. There is nothing agent-specific about it, and that's the point. Your website is already a great place to start. It's the experience your users already know, so don't throw it out. Just augment it by making it accessible to AI.
+The demo is a standard search application of the kind that powers most e-commerce sites: a search box, a facets sidebar, a sort dropdown, and a grid of listing cards. It's a Next.js app with a small search endpoint and fake data. There is nothing agent-specific about it, and that's the point. Your website is already a great place to start. It's the experience your users already know, so don't throw it out. Just augment it by making it accessible to AI.
 
-We do this by giving the assistant tools that help it access the site. The demo exposes two. The first is `search_properties`, which does what the search box and facets do, but with structured inputs. ([full source here](https://github.com/arcturus-labs/blog/blob/main/demo-apps/agentic-web-search/components/SearchTools.tsx#L56))
+We do this by giving the assistant tools that help it access the site. The demo exposes three. The first is `search_properties`, which does what the search box and facets do, but with structured inputs. ([full source here](https://github.com/arcturus-labs/blog/blob/main/demo-apps/agentic-web-search/components/SearchTools.tsx#L56))
 
 ```tsx
 useWebMCP({
@@ -140,7 +140,7 @@ useWebMCP({
 })
 ```
 
-Two design choices are worth pointing out. First, the schema is the same set of controls your users already have in the UI – the assistant just gets to fill them in directly. Second, the `update_page` flag. When it's `true`, the assistant drives the page in front of the user allowing them to see the page update. This facilitates the **collaborative experience**. When it's `update_page` is `false`, the assistant sees the search results, but the page is not updated. This allows the assistant to perform background research without disturbing what the user is looking at.
+Two design choices are worth pointing out. First, the schema is the same set of controls your users already have in the UI – the assistant just gets to fill them in directly. Second, the `update_page` flag. When it's `true`, the assistant drives the page in front of the user, allowing them to see the page update. This facilitates the **collaborative experience**. When `update_page` is `false`, the assistant sees the search results, but the page is not updated. This allows the assistant to perform background research without disturbing what the user is looking at.
 
 The second tool is how the assistant remains aware of what the user is doing:
 
@@ -158,15 +158,17 @@ useWebMCP({
 })
 ```
 
-That's the "you're both working on the same site" part. The user can click a filter at any time, and the assistant can find out about it. (To be honest, I think there is something lacking in the protocol here though. If the state of the site changes, I would like to push that to the agent. It's just that pushing data to the agent comes with the risk pr prompt injection if handled incorrectly. There is ongoing discussion in the WebMCP community to address this.)
+That's the "you're both working on the same site" part. The user can click a filter at any time, and the assistant can find out about it. (To be honest, I think there is something lacking in the protocol here though. If the state of the site changes, I would like to push that to the agent. It's just that pushing data to the agent comes with the risk of prompt injection if handled incorrectly. There is ongoing discussion in the WebMCP community to address this.)
+
+The third tool, `get_instructions`, is how the assistant learns the site's manners. It returns the site's `llms.txt` – a plain-text guide to how the site works and how the assistant should behave – and its description tells the assistant to call it first, before anything else.
 
 The whole thing lives in one component that renders nothing. We drop `<SearchTools />` into the page and we're done. ([See where it's added to the page](https://github.com/arcturus-labs/blog/blob/main/demo-apps/agentic-web-search/app/page.tsx#L227) and [the full implementation](https://github.com/arcturus-labs/blog/blob/main/demo-apps/agentic-web-search/components/SearchTools.tsx).)
 
 ## Bring Your _Own_ Agent – B.Y.O.A.
 
-Something is missing from this demo – personalization. If your website has a built in chat assistant, then you place your users in a position where they are required to explain their situation in detail because the site chat assistant has no context. Worse yet, users might resort to copy-pasting context into the chat. _No bueno!_
+Something is missing from this demo – personalization. If your website has a built-in chat assistant, then you place your users in a position where they are required to explain their situation in detail because the site chat assistant has no context. Worse yet, users might resort to copy-pasting context into the chat. _No bueno!_
 
-Fortunately comes for free because, WebMCP allows your customer to bring their very own personal AI assistant to the page with them – B.Y.O.A. It knows where they live, their preferences, and what their context. So on an actual real estate website, a user might be able to skip the first part of the conversation entirely and say something like:
+Fortunately, this comes for free because WebMCP allows your customer to bring their very own personal AI assistant to the page with them – B.Y.O.A. It knows where they live, their preferences, and their current context. So on an actual real estate website, a user might be able to skip the first part of the conversation entirely and say something like:
 
 > Based upon my text messages with my wife this morning, find some houses that you think we might like.
 
@@ -180,7 +182,7 @@ Go back to the demo and try it again. This time, take advantage of what your own
 
 ## What's Next?
 
-Your customers are moving into chat as we speak, but new standards are emerging, and if you act _now_ then you will be an early adopter of the solution. ChatGPT's desktop app supports WebMCP today, and both Chrome and Edge are running it as an origin trial. WebMCP is an adopted standard yet, but the players behind it are strongly motivated to see it go through. Google, with its advertising business model, _certainly_ doesn't want the internet to go dark to humans, and I'd bet you that the sites that show up early will be rewarded with more attention. Just a guess. Expect WebMCP to be available in browsers in early 2027.
+Your customers are moving into chat as we speak, but new standards are emerging, and if you act _now_ then you will be an early adopter of the solution. ChatGPT's desktop app supports WebMCP today, and both Chrome and Edge are running it as an origin trial. WebMCP is not an adopted standard yet, but the players behind it are strongly motivated to see it go through. Google, with its advertising business model, _certainly_ doesn't want the internet to go dark to humans, and I'd bet you that the sites that show up early will be rewarded with more attention. Just a guess. Expect WebMCP to be available in browsers in early 2027.
 
 ![The same shopkeeper welcomes the customer and her small robot assistant into his now-open shop, where they browse and explore](./assets/bring-customers-back-to-your-website-with-their-agents/resolution.jpg){ align=center width=100% }
 
