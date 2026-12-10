@@ -23,7 +23,9 @@ extra_css:
   - assets/stylesheets/custom.css
   - assets/stylesheets/blog-theme.css
 extra_javascript:
-    - assets/scripts/custom.js      
+    - assets/scripts/custom.js
+    - assets/scripts/lightbox.js
+    - assets/scripts/copy-link.js
 hooks:
   - hooks/recent_posts.py
 plugins:
