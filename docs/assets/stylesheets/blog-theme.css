@@ -120,3 +120,29 @@
   .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 { color: #172136; }
   #sub-slide-bar, #sub-gate-overlay { display: none !important; }
 }
+
+/* Pull quote: large display text that breaks up long runs of prose.
+   Usage in markdown (the attribute line lands on the quote's <p>):
+   > Quote text
+   {: .pullquote }
+*/
+.md-typeset blockquote:has(> p.pullquote) {
+  margin: 2.5rem auto;
+  padding: 0;
+  max-width: 90%;
+  border: 0;
+}
+.md-typeset blockquote > p.pullquote {
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 4px solid var(--md-accent-fg-color);
+  color: var(--md-default-fg-color);
+  font-size: 1.7rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 44.9375em) {
+  .md-typeset blockquote:has(> p.pullquote) { max-width: 100%; }
+  .md-typeset blockquote > p.pullquote { font-size: 1.3rem; }
+}
