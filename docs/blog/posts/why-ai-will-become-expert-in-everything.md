@@ -112,4 +112,4 @@ In any case, it's going to be an interesting next few years. Buckle up!
 
 ![The wary monkey puppet and the riveted steel robot strapped side by side into a retro rocket capsule, the monkey side-eyeing off to the side](./assets/why-ai-will-become-expert-in-everything/ending.jpg){ align=center width=100% }
 
-If you want to keep following along, [subscribe](/#contact-blog) and you'll be the first to know when I post more.
+If you want to keep following along, [subscribe](#subscribe) and you'll be the first to know when I post more.

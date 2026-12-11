@@ -190,3 +190,5 @@ This is only the beginning. There's no reason that this **collaborative experien
 
 If you're interested in adopting WebMCP, then let's chat! Reach me at [john@arcturus-labs.com](mailto:john@arcturus-labs.com). There are other promising technologies attacking this problem from the opposite direction – MCP Apps allows you to bring your experience into the assistant's chat. I'll be covering MCP Apps in a post coming soon, so subscribe to be the first to know.
 
+
+And if you want to keep following along, [subscribe](#subscribe) and you'll be the first to know when I post more.

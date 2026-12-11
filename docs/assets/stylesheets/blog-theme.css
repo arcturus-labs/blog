@@ -146,3 +146,105 @@
   .md-typeset blockquote:has(> p.pullquote) { max-width: 100%; }
   .md-typeset blockquote > p.pullquote { font-size: 1.3rem; }
 }
+
+/* Reusable subscribe popup (docs/assets/scripts/subscribe-popup.js).
+   Open it from markdown with: [subscribe](#subscribe) */
+#subscribe-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 10, 20, 0.72);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+#subscribe-popup-overlay.subscribe-popup--visible { opacity: 1; }
+body.subscribe-popup-open { overflow: hidden; }
+.subscribe-popup__card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem 1.75rem 1.75rem;
+  font-size: 0.8rem;
+  text-align: center;
+  background: #101f35;
+  color: #e4eaf2;
+  border: 1px solid #f1ce9145;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transform: translateY(12px);
+  transition: transform 0.25s ease;
+}
+.subscribe-popup--visible .subscribe-popup__card { transform: translateY(0); }
+.subscribe-popup__close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.7rem;
+  background: none;
+  border: 0;
+  color: #b0bdcf;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.subscribe-popup__close:hover { color: #f1ce91; }
+.subscribe-popup__logo {
+  display: block;
+  height: 84px;
+  width: auto;
+  margin: 0 auto 0.9rem;
+}
+.subscribe-popup__card h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #f1ce91;
+}
+.subscribe-popup__card p { margin: 0 0 1.25rem; font-size: 0.8rem; line-height: 1.6; color: #b0bdcf; }
+.subscribe-popup__form {
+  display: flex;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.subscribe-popup__form button { flex: 0 0 auto; white-space: nowrap; box-sizing: border-box; margin: 0; }
+.subscribe-popup__form input[type="email"] {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.7rem 0.75rem;
+  background: #0b1425;
+  color: #f0f3f8;
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  font: inherit;
+}
+.subscribe-popup__form input[type="email"]:focus { outline: 2px solid #f1ce91; outline-offset: 1px; }
+.subscribe-popup__form button {
+  padding: 0.7rem 1.1rem;
+  background: #f1ce91;
+  color: #0b1425;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.subscribe-popup__form button:hover { background: #ffe3b0; }
+.subscribe-popup__msg:empty { display: none; }
+.subscribe-popup__msg { min-height: 1.4em; margin: 1rem 0 0 !important; font-size: 0.8rem !important; color: #f1ce91 !important; }
+.subscribe-popup__sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* After the `font: inherit` rules above so these sizes win. */
+.subscribe-popup__form input[type="email"],
+.subscribe-popup__form button { font-size: 0.8rem; }
+@media (max-width: 480px) { .subscribe-popup__form { flex-direction: column; } }
+@media print { #subscribe-popup-overlay { display: none !important; } }
