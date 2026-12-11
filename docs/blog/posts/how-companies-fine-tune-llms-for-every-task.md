@@ -61,49 +61,45 @@ So what field is off limits? Any field that involves language, human or computer
 
 But these days we're doing less and less software writing and reading (you've got to admit the agents have gotten quite good), and more and more product management. We feed context into the session by telling the agent where to look (the agent accesses it by tool or script or API). We brainstorm with the agent and steer it toward better ideas. _We correct it's bad ideas._ Then we get it to act on our jointly defined ideas and deploy our products. All of this happens in language space, and the models are watching it play out over and over again every day. They are getting better at it in just the same way they were getting better at software.
 
-Humans are adaptive, so we'll keep moving to more abstract spaces. But when we get there, those spaces will also be communicated and evaluated in _language_. And AI will follow us on up (_...relentlessly_).
+Humans are adaptive, so we'll keep moving to more abstract spaces. But when we get there, those spaces will also be communicated and evaluated in _language_. And AI will follow us on up (_"relentlessly"_ is a word echoing in my mind right now).
 
 All the while, this isn't happening in one field. It's happening in every field at once, and within each frontier company, the improvements accrue to one flagship model that is watching _all_ of the sessions and learning from each. So your AI isn't just getting good at software. It's getting good at every aspect of your business – product, sales, marketing, finance, legal, HR, operations, customer support... And not only in your industry, but in every industry at once – healthcare, finance, retail, education, government, media...
 
-# outline
-  
-
-
-## From Anything to Everything
-
-- But what field is off limits here! Any field that involves language (human or computer) - so today that is software because all of us developers use AI every day and we're giving frontier companies TONS of high quality data points. But as we do less and less actually software writing and reading (you've gotta admit that the agents have gotten quite good) we are fullfilling roles of product managers. as product managers we feed the context into the session by telling the agent where to look, we brainstorm with the agent and direct it toward better and better ideas, and then we get it to act on those ideas and deploy them. All of this takes place in language space – the models will see this played out over and over and will get better. So humans, being adaptive, will move to more and more abstract spaces, but when we get to those spaces, they will also be communicated and interrogated in the domain of language. AI will be [tenacious, inexorable, irascible - won't give up, insidius - ... whats the word]
-- All the while, this isn't happening in one field - but in every single field simultaneously. And the improvements are being accrued to that one model that is watching _all_ of the sessions and learning from each. This means that your AI is not just good at software, but also product and finance and marketing and... – not only in your domain, but in every other domain. It's good at science, math, [need a short laundry list of fields here]
-
 ## And Accelerating Improvement on Top of That!
 
-- There's one very important domain that will improve in all of this, and it's become obvious that the foundation companies are depending upon it – AI research. Having good "research taste" means choosing the right paths to explore and not mindlessly exploring paths that are unlikely to bear fruit. The AI workers today are collaborating heavily with AI – _in language space_ – and for the explicit reason of making the AI better at AI research. This means that not only will the rate of improvement continue to increase, but also the rate of the rate – we're in a double exponential baby! that is currently being damped by the scarcity of hardware and the funds to buy it.
+There's one very specific domain that will improve through all of this, and the foundation companies are counting on it: _AI research_.
 
+Good "research taste" means choosing the right paths to explore and not mindlessly chasing paths that are unlikely to bear fruit. The people at AI labs today are collaborating heavily with AI – _in language space_ – for the explicit purpose of training AI to be better at AI research.
+
+This means that not only will the rate of improvement keep increasing, but so will the rate _of the rate_. We're in a double exponential, baby! It's currently being damped by the scarcity of access to data, to hardware, and the funds to buy it. Maybe that Kurzweil guy was right?
 
 ## How Do I Know All This?
 
-- How do I know all of this? Simple - I went running this morning and it occurred to me. Could I be wrong? Sure, but my claims are at least quite plausible and I suspect even likely.
-- Many of the ingredients are published [the ones you know about as a bulleted list]
-- Here are holes
-  - AIs can read transcripts and determine "good" or "bad" results. - sometimes these are black and white, like failing to compile or generating an unexpected error - other times we are looking at the sentiment of the user, and basing too much importance on sentiment has lead to sycophancy -- with a sufficiently sophisticated model you could probably show it research on sycophancy and have it _better_ understand how to judge the facts of the matter rather than emotions.
-  - Attributing blame (good and bad) in hindsight without counterfactuals. Humans are bad at this, models are too. They will get it wrong - but in evaluating the sessions, you can instruct teh evaluators to think deeply and determine if attribution is certain or not - if attribution is uncertain, then we don't reward or penalize the model for those tokens.
-  - In the above cases, it doesn't have to be perfect - it just has to lead to a gradient that is generally pointing in the right direction. This is hand-wavy in terribly imprecise, but if the models are good enough that they are _more right than they are wrong_ on outcome labeling and blame attribution, then the models will improve. ... There are other tricks too – in the same session you can see the user correcting the model and having it specifically rewrite a document or change an approach. This happens often enough that there is signal there that can be used for training. 
-- The thing I'm pointing out here is the plausibility (and I maintain _likelihood_) of compounding continual improvement and the fact that it will be available in any field that is legible to the models... which is all of them.
-- (an aside - some of my readers that are deepest into this field will spot problems in my arguments - I hope you'll tell me about them because I want to learn more about all of this - please find me on LinkedIn https://www.linkedin.com/in/john-berryman-864b1713)
+Simple: I went running this morning and it occurred to me. Could I be wrong? Sure. But my claims are at least quite plausible, and I suspect even likely.
 
+For one thing, the key ingredients are already published. [Constitutional AI](https://arxiv.org/abs/2212.08073) showed that models can supply the feedback in place of humans (and [RLAIF](https://arxiv.org/abs/2309.00267) went on to compare that head-to-head with human feedback), and [process supervision](https://arxiv.org/abs/2305.20050) showed the value of rewarding individual steps of reasoning rather than only the final answer.
 
+That's not to say there aren't holes. Here are the ones I see.
+
+**Judging good and bad.** AIs can read transcripts and decide whether things went well or not. Sometimes that's black and white, like code that fails to compile. Other times we're looking at the sentiment of the user. Here, leaning too hard on sentiment has led to sycophancy. But with a sufficiently sophisticated model, you could probably show it the research on sycophancy and have it _better_ understand how to judge the facts of the matter rather than the emotions.
+
+**Blame without counterfactuals.** Attributing credit and blame in hindsight, without knowing what would have happened otherwise, is hard. Humans are bad at it, and models are too. They will get it wrong sometimes. But when evaluating sessions, you can instruct the evaluators to think deeply and decide whether the attribution is certain. If it's not, we simply don't reward or penalize the model for those tokens.
+
+Even so, I think these obstacles are surmountable. None of this has to be perfect. It just has to produce a gradient that generally points in the right direction. I'm being terribly hand-wavy, I know, but if the models are _more right than wrong_ about outcome labeling and blame attribution, then the models will improve. What I'm pointing out here is the plausibility (and, I maintain, the _likelihood_) of compounding, continual improvement – that it will be available in any field that is legible to the models... which is all of them.
+
+(Some of you are deep in this field and will spot problems in my arguments. [Find me on LinkedIn](https://www.linkedin.com/in/john-berryman-864b1713). Let's chat! I might _prefer_ being wrong!)
 
 ## So What Do We Do?
 
-- Conclusions: What to do? I would say you should just know that this is a dynamic that is in play. Perhaps you can take advantage of it if you know it's coming. What would you build to help the world if you truly believed that anything was possible? Some people will aim the beam of intelligence in the right directions and we will see unprecedented developements in coming years – physics, biology, medicine, engineering, energy [what's good here?]
+Mostly, just know that this dynamic is in play. See what's coming, prepare for it, take advantage of it. What would you build to help the world if you truly believed that anything was possible? Let's aim this beam of intelligence in the right directions, and facilitate unprecedented developments in the coming years – biology, medicine, engineering, energy...
 
-In any case, it's going to be ... an interesting next few years. Buckle up!
+In any case, it's going to be an interesting next few years. Buckle up!
 
-
-## Subscribe [don't make this a heading, just a sentence will do]
-
-- Make recommendation to subscribe and point them toward subscription [(probably when they click there's a popup) - do this for the previous post too and make the subscribe pop-up a widget that is reusable and save this in my blogging skill /Users/johnberryman/projects/github/arcturus-labs/content-production/.agents/skills/arcturus-labs-content] 
+If you want to keep following along, [subscribe](/#contact-blog) and you'll be the first to know when I post more.
 
 
 # TODOS
 - Deal with all []
 -  let's figure out at the end how to make big box quotes - this has no images and it needs some to break up the text - lets add that to the skill too
+- update skill to git commit before we start converting the outline to text
+- open all links and verify them - including [contact blog]
