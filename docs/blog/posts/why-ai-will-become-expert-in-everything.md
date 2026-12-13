@@ -78,7 +78,7 @@ But these days we're doing less and less software writing and reading (you've go
 
 Humans are adaptive, so we'll keep moving to more abstract spaces. But when we get there, those spaces will also be communicated and evaluated in _language_. And AI will follow us on up (_"relentlessly"_ is a word echoing in my mind right now).
 
-All the while, this isn't happening in one field. It's happening in every field at once, and within each frontier company, the improvements accrue to one flagship model that is watching _all_ of the sessions and learning from each. So your AI isn't just getting good at software. It's getting good at every aspect of your business – product, sales, marketing, finance, legal, HR, operations, customer support... And not only in your industry, but in every industry at once – healthcare, finance, retail, education, government, media...
+All the while, this isn't happening in one field. It's happening in every field at once, and within each frontier company, the improvements accrue to one flagship model that is watching _all_ of the sessions and learning from each. So your AI isn't just getting good at software. It's getting good at every aspect of your business – product, sales, marketing, finance, legal, HR, operations, customer support... And not only in your industry, but in every industry at once – healthcare, finance, retail, education, government, media... This means that, unlike humans in these individual roles, AI will be expert in all these roles simultaneously. Even if they maxed out at smart human-level intelligence, having all of this in a single brain and able to jump between expertices will make the AI an adept and efficient problems solver.
 
 ## And Accelerating Improvement on Top of That!
 
