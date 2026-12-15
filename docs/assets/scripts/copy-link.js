@@ -1,6 +1,6 @@
 // Links marked `data-copy-link` copy their URL to the clipboard and show a pop-up instead of navigating.
 // In Markdown (attr_list): [https://example.com/demo](https://example.com/demo){ data-copy-link }
-// Optional: data-copy-message="..." overrides the pop-up text.
+// Optional: data-copy-message="..." overrides the pop-up text; data-copy-text overrides the copied URL.
 (function () {
     var DEFAULT_MESSAGE =
         'Don’t open this link in a regular browser tab. Paste it into your <strong>ChatGPT desktop app</strong> ' +
@@ -53,9 +53,9 @@
             '<h2 id="copy-link-title"></h2>' +
             '<p class="copy-link-body"></p>' +
             '<div class="copy-link-row"><button type="button">Got it</button></div></div>';
-        overlay.querySelector('h2').textContent = copied ? 'Link copied!' : 'Copy this link';
+        overlay.querySelector('h2').textContent = copied ? 'Copied!' : 'Copy this text';
         overlay.querySelector('.copy-link-body').innerHTML =
-            (copied ? '' : 'Your browser blocked automatic copying – select and copy the link below. ') + message;
+            (copied ? '' : 'Your browser blocked automatic copying – select and copy the text below. ') + message;
         var input = null;
         if (!copied) { // only needed as a manual-copy fallback
             input = document.createElement('input');
@@ -78,8 +78,8 @@
         if (!link) return;
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let power users open it deliberately
         e.preventDefault();
-        var url = link.href;
+        var text = link.getAttribute('data-copy-text') || link.href;
         var message = link.getAttribute('data-copy-message') || DEFAULT_MESSAGE;
-        Promise.resolve(copy(url)).then(function (ok) { show(url, !!ok, message); });
+        Promise.resolve(copy(text)).then(function (ok) { show(text, !!ok, message); });
     });
 })();

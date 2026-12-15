@@ -97,7 +97,7 @@ The assistant changes the sorting to "Newest First" and adds "downtown" in the s
 
 !!! note "Now You Try"
 
-    Give it a shot yourself! Open the ChatGPT desktop app, give it the URL of the demo site ([https://demos.arcturus-labs.com/webmcp-home-search](https://demos.arcturus-labs.com/webmcp-home-search){ data-copy-link }), and tell it "Help me find a house."
+    Give it a shot yourself! [Copy the prompt](https://demos.arcturus-labs.com/webmcp-home-search){ data-copy-link data-copy-text="Use the built-in browser to open https://demos.arcturus-labs.com/webmcp-home-search and help me find a house." data-copy-message="Paste the prompt into your ChatGPT desktop app to try the demo." } and paste it into the ChatGPT desktop app.
 
     Be creative. Try something sassy: "Help me find a big ass house." See how the assistant turns _that_ into a set of filters!
     
