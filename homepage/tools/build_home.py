@@ -97,7 +97,7 @@ for key, href, text, action, alt in PICKS:
         </a></li>''')
 
 tail = sp.shared_tail()
-split = tail.index('  <section class="contact')
+split = tail.index('  <section class="services')
 proof, closing = tail[:split], tail[split:]
 closing = closing.replace('../draft_site/index.html', 'index.html')
 
@@ -128,9 +128,9 @@ html = f'''<!doctype html>
 <a class="skip" href="#reason">Skip to the choices</a>
 <header class="opening-nav">
   <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="807" height="970"><span>Arcturus Labs</span></a>
-  <nav aria-label="Main navigation"><a href="https://arcturus-labs.com/blog/">Blog</a><a class="nav-call" href="https://calendly.com/jfberryman/15min" target="_blank" rel="noopener">Book a call <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Main navigation"><a href="https://arcturus-labs.com/blog/">Blog</a><a class="nav-call" href="#contact">Book a call</a></nav>
 </header>
-<a class="book-tab" href="https://calendly.com/jfberryman/15min" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in a new tab)</span></a>
+<a class="book-tab" href="#contact">Book a call</a>
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><p class="eyebrow">Arcturus Labs</p><h1 id="hero-title">Building the future<br>of AI products<br><span style="color: var(--gold)">and workflows</span></h1><p class="hero-sub">Strategy, training, and hands-on engineering<br>for teams building with AI agents.</p></div>
@@ -169,3 +169,5 @@ html = f'''<!doctype html>
 {closing}'''
 (DRAFT / 'index.html').write_text(html)
 print(DRAFT / 'index.html')
+(DRAFT / 'contact.html').write_text((Path(__file__).parent / 'templates/contact.html').read_text())
+print(DRAFT / 'contact.html')

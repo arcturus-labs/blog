@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const form = document.getElementById('subscribe-form');
+  if (!form) return;
   const input = document.getElementById('email');
   const button = form.querySelector('button');
   const status = document.getElementById('subscription-status');
@@ -49,6 +50,48 @@
       submitting = false;
       input.readOnly = false;
       button.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+})();
+
+// The message form is independent of newsletter signup.
+(() => {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const source = form.querySelector('[name="source"]');
+  source.value = window.location.href;
+  let submitting = false;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submitting || !form.reportValidity()) return;
+    submitting = true;
+    const button = form.querySelector('button');
+    const status = document.getElementById('contact-status');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    source.value = window.location.href;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    form.setAttribute('aria-busy', 'true');
+    status.removeAttribute('data-error');
+    status.textContent = '';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', body: new FormData(form),
+        headers: { Accept: 'application/json' }, signal: controller.signal
+      });
+      if (!response.ok) throw new Error('submission failed');
+      form.reset();
+      status.textContent = 'Thanks—your message was sent.';
+    } catch (error) {
+      status.setAttribute('data-error', '');
+      status.textContent = 'We couldn’t confirm your message was sent. Your text is still here; please try again in a moment.';
+    } finally {
+      clearTimeout(timer);
+      submitting = false;
+      button.disabled = false;
+      button.textContent = 'Send message →';
       form.removeAttribute('aria-busy');
     }
   });

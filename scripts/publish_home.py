@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SRC = ROOT / "homepage"
 DOCS = ROOT / "docs"
-PAGES = ["index.html", "agentic-web.html", "workflows.html", "software-factories.html"]
+PAGES = ["index.html", "agentic-web.html", "workflows.html", "software-factories.html", "contact.html"]
 SITE = "https://arcturus-labs.com"
 SHARE_IMAGE = f"{SITE}/assets/images/logo_with_background.png"
 GA_ID = "G-9ZGCYE3982"

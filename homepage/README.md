@@ -1,5 +1,13 @@
 # Homepage and story pages
 
+## Contact choices (December 2026)
+
+Shared closing section presents three services: AI Strategic Assessment, Team Training, and AI Implementation. The final layout uses “Let’s Build What Comes Next” above the services and three compact actions under “Stay in touch”; the advisory note is omitted. The software-factory story remains unchanged. Below the services are three peer contact choices: book a 15-minute call, send John a message directly, and subscribe to the blog. Header and side booking links go to `#contact`; the booking button there still opens Calendly.
+
+The independent `contact.html` page is maintained in `tools/templates/contact.html` and emitted by `build_home.py`. It posts to `https://forms.arcturus-labs.com/form-submissions` with name, email, subject, message, source URL and honeypot. The page uses the shared `home-sky.js` starfield, a “Send us a message” heading without eyebrow text, and a compact right-aligned send button. Native POST fallback remains; enhanced submission includes in-flight protection, timeout and accessible status. Browser logic lives alongside signup in `subscribe.js`, independently of Kit.
+
+Validated rebuild/publish-to-docs and live CORS preflight for the production origin. `tests/contact.cjs` checks all four landing pages, services/contact choices, header navigation, message-page navigation, mocked failure/retry/success, no JavaScript errors and no horizontal overflow at 1440/390/320px. No live message or mailbox delivery test performed. Preview: `http://localhost:8001/#contact` when serving `homepage/`. See Git history and deployment status for release state.
+
 ## Cache-safe production assets
 
 `scripts/publish_home.py` now content-versions every local CSS and JS reference when preparing `docs/`, not just the sky script. This prevents CDN/browser caches from mixing the grouped story HTML with the old per-moment stylesheet (which makes all scene images overlap). The filename stays unchanged; its `?v=` hash changes only when the bytes change. Check with `python3 scripts/test_publish_assets.py`. Standalone `homepage/` URLs stay unchanged.

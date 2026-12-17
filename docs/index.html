@@ -24,21 +24,21 @@
   gtag('config', 'G-9ZGCYE3982');
   </script>
   <link rel="icon" href="home/assets/favicon.ico">
-  <link rel="stylesheet" href="home/styles.css?v=fba8f623f21b">
+  <link rel="stylesheet" href="home/styles.css?v=990e97b65d2c">
   <link rel="stylesheet" href="home/home.css?v=9bdccdf3b86a">
   <link rel="stylesheet" href="home/compact-proof.css?v=d4e569c331a8">
   <script src="home/home.js?v=c481c4a3102f" defer></script>
   <script src="home/home-sky.js?v=3a066fafe1ed" defer></script>
-  <script src="home/subscribe.js?v=d32105513916" defer></script>
+  <script src="home/subscribe.js?v=5353a92e1542" defer></script>
 </head>
 <body class="home">
 <canvas id="sky" aria-hidden="true"></canvas>
 <a class="skip" href="#reason">Skip to the choices</a>
 <header class="opening-nav">
   <a class="brand" href="index.html"><img src="home/assets/logo.png" alt="" width="807" height="970"><span>Arcturus Labs</span></a>
-  <nav aria-label="Main navigation"><a href="/blog/">Blog</a><a class="nav-call" href="https://calendly.com/jfberryman/15min" target="_blank" rel="noopener">Book a call <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Main navigation"><a href="/blog/">Blog</a><a class="nav-call" href="#contact">Book a call</a></nav>
 </header>
-<a class="book-tab" href="https://calendly.com/jfberryman/15min" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in a new tab)</span></a>
+<a class="book-tab" href="#contact">Book a call</a>
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><p class="eyebrow">Arcturus Labs</p><h1 id="hero-title">Building the future<br>of AI products<br><span style="color: var(--gold)">and workflows</span></h1><p class="hero-sub">Strategy, training, and hands-on engineering<br>for teams building with AI agents.</p></div>
@@ -129,15 +129,29 @@
     </div>
   </section>
 
-  <section class="contact content-wrap" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Build what<br>comes next</h2>
-    <a class="button" href="https://calendly.com/jfberryman/15min">Book a 15-minute call <span aria-hidden="true">↗</span></a>
-    <div class="subscription" id="contact-blog"><h3 id="subscribe-title">Subscribe to the Arcturus Labs blog</h3>
-      <form id="subscribe-form" action="https://app.convertkit.com/forms/7337584/subscriptions" method="post" target="_blank" rel="noopener" aria-labelledby="subscribe-title">
+  <section class="services services-first content-wrap" aria-labelledby="services-title">
+    <h2 class="services-heading">Let’s Build What<br>Comes Next</h2>
+    <h3 class="section-label" id="services-title">Services offered</h3>
+    <div class="services-grid">
+      <article><h3>AI Strategic Assessment</h3><p>Identify promising AI opportunities, assess feasibility, and decide how to move forward. In three or four focused working sessions, we explore your problem space and develop actionable recommendations for your product and engineering teams.</p></article>
+      <article><h3>Team Training</h3><p>Build practical skills for developing AI products and workflows. Training is tailored to your team’s roles, experience, and goals, with an emphasis on applying the ideas to your own work.</p></article>
+      <article><h3>AI Implementation</h3><p>Turn AI product and workflow ideas into working capabilities. I work with your team to define requirements, build and iteratively improve the AI functionality, and make it straightforward to integrate into your production system.</p></article>
+    </div>
+  </section>
+  <section class="contact services-contact content-wrap" id="contact" aria-labelledby="contact-title">
+    <h2 class="section-label" id="contact-title">Stay in touch</h2>
+    <div class="contact-options">
+    <div class="booking-option">
+      <a class="button" href="https://calendly.com/jfberryman/15min">Book a 15-minute call <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="direct-message-option"><a class="button" href="contact.html">Send John a message <span aria-hidden="true">→</span></a></div>
+    <div class="subscription" id="contact-blog">
+      <form id="subscribe-form" action="https://app.convertkit.com/forms/7337584/subscriptions" method="post" target="_blank" rel="noopener" aria-label="Subscribe to the Arcturus Labs blog">
         <label class="sr-only" for="email">Your email address</label>
-        <div class="email-row"><input id="email" type="email" name="email_address" autocomplete="email" placeholder="Your email address" required maxlength="254" aria-describedby="subscription-status"><button type="submit">Subscribe <span aria-hidden="true">→</span></button></div>
+        <div class="email-row"><input id="email" type="email" name="email_address" autocomplete="email" placeholder="Your email address" required maxlength="254" aria-describedby="subscription-status"><button type="submit">Subscribe for more <span aria-hidden="true">→</span></button></div>
         <p id="subscription-status" role="status" aria-live="polite"></p>
       </form>
+    </div>
     </div>
   </section>
 </main>
