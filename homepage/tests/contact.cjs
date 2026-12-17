@@ -37,12 +37,19 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#contact-form button').isEnabled(), true);
     succeed = true;
     await page.locator('#contact-form button').click();
-    await page.locator('#contact-status').filter({ hasText: 'was sent' }).waitFor();
+    await page.locator('#contact-success').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#contact-form').isVisible(), false);
+    assert.equal(await page.locator('#reply-email').textContent(), 'test@example.com');
+    assert.equal(await page.locator('#success-title').evaluate(el => el === document.activeElement), true);
     assert.equal(submissions, 2);
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
+    await page.locator('#send-another').click();
+    assert.equal(await page.locator('#contact-form').isVisible(), true);
+    assert.equal(await page.locator('#contact-success').isVisible(), false);
+    assert.equal(await page.locator('[name=message]').inputValue(), '');
     assert.deepEqual(errors, []);
     console.log('PASS: services/contact choices on four pages; navigation; mocked failure/retry/success; responsive overflow; no JS errors');
   } finally { await browser.close(); }

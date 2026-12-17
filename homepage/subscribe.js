@@ -60,6 +60,15 @@
   const form = document.getElementById('contact-form');
   if (!form) return;
   const source = form.querySelector('[name="source"]');
+  const confirmation = document.getElementById('contact-success');
+  const intro = document.getElementById('contact-intro');
+  document.getElementById('send-another').addEventListener('click', () => {
+    confirmation.hidden = true;
+    form.hidden = false;
+    intro.hidden = false;
+    source.value = window.location.href;
+    form.elements.name.focus();
+  });
   source.value = window.location.href;
   let submitting = false;
   form.addEventListener('submit', async event => {
@@ -71,6 +80,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     source.value = window.location.href;
+    const replyEmail = form.elements.email.value.trim();
     button.disabled = true;
     button.textContent = 'Sending…';
     form.setAttribute('aria-busy', 'true');
@@ -83,7 +93,11 @@
       });
       if (!response.ok) throw new Error('submission failed');
       form.reset();
-      status.textContent = 'Thanks—your message was sent.';
+      document.getElementById('reply-email').textContent = replyEmail;
+      form.hidden = true;
+      intro.hidden = true;
+      confirmation.hidden = false;
+      document.getElementById('success-title').focus();
     } catch (error) {
       status.setAttribute('data-error', '');
       status.textContent = 'We couldn’t confirm your message was sent. Your text is still here; please try again in a moment.';

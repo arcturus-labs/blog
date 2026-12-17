@@ -160,6 +160,12 @@ h1,h2,h3 { font-family: var(--heading); letter-spacing: -.045em; line-height: 1.
 .message-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 #contact-status { margin-top: 18px; }
 #contact-status:empty { display: none; }
+.contact-success { padding: 28px; border: 1px solid var(--gold); border-radius: 8px; background: #07152ccc; }
+.contact-success h2 { font-size: 1.8rem; margin-bottom: 18px; }
+.contact-success h2 span { color: var(--gold); margin-right: 8px; }
+.contact-success p { overflow-wrap: anywhere; }
+.success-actions { display: flex; flex-wrap: wrap; gap: 20px 30px; margin-top: 28px; font-size: .9rem; }
+.success-actions button { border: 0; padding: 0; background: none; color: var(--gold); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 #contact-status[data-error] { color: #ffb8ad; }
 @media (max-width: 700px) { .contact-options, .message-fields { grid-template-columns: 1fr; } .message-fields { gap: 0; } }
 .subscription h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -.01em; margin-bottom: 20px; }

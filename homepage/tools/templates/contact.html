@@ -19,7 +19,7 @@
 </header>
 <main class="contact-page content-wrap">
   <h1>Send us a message</h1>
-  <p>Tell me what you’re working on and where you could use a hand.</p>
+  <p id="contact-intro">Tell me what you’re working on and where you could use a hand.</p>
   <form id="contact-form" action="https://forms.arcturus-labs.com/form-submissions" method="POST">
     <div hidden><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
     <input type="hidden" name="source" value="">
@@ -30,6 +30,11 @@
     <button class="button" type="submit">Send message <span aria-hidden="true">→</span></button>
     <p id="contact-status" role="status" aria-live="polite"></p>
   </form>
+  <section id="contact-success" class="contact-success" hidden aria-labelledby="success-title">
+    <h2 id="success-title" tabindex="-1"><span aria-hidden="true">✓</span> Message sent</h2>
+    <p>Thanks for reaching out. I’ll get back to you at <strong id="reply-email"></strong>.</p>
+    <div class="success-actions"><button type="button" id="send-another">Send another message</button><a href="index.html">Back to homepage →</a></div>
+  </section>
 </main>
 <footer class="content-wrap"><a class="footer-brand" href="index.html">Arcturus Labs</a><nav aria-label="Footer"><a href="index.html#contact">Book a call or subscribe</a><a href="https://arcturus-labs.com/blog/">Blog</a></nav></footer>
 </body>
